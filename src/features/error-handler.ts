@@ -23,7 +23,7 @@ export async function errorHandler(err: any): Promise<HttpResponseInit> {
 		errorMap.set('status', 400);
 		errorMap.set(
 			'message',
-			err.errors.map((e) => {
+			err.issues.map((e) => {
 				return `${e.path.join('.')}: ${e.message}`;
 			}),
 		);
